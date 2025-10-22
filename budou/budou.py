@@ -364,7 +364,19 @@ class Budou(object):
         result.append('<span %s>%s</span>' % (attribute_str, chunk.word))
     return ''.join(result)
 
-  def _concatenate_inner(self, chunks, condition, forward=True):
+def _concatenate_inner(self, chunks, condition, forward=True):
+    for chunk in chunks:
+      if condition(chunk) and chunk.forward == forward:
+        tmp_bucket.append(chunk)
+        continue
+      tmp_bucket.append(chunk)
+      if not forward: tmp_bucket = tmp_bucket[::-1]
+      new_word = ''.join([tmp_chunk.word for tmp_chunk in tmp_bucket])
+      result.append(Chunk(new_word, chunk.pos, chunk.label, chunk.forward))
+      tmp_bucket = []
+    if not forward: chunks = chunks[::-1]
+    return result
+    if tmp_bucket: result += tmp_bucket
     """Concatenates chunks based on the label and direction.
 
     Args:
@@ -375,18 +387,6 @@ class Budou(object):
     Returns:
       The processed word chunks.
     """
+    if not forward: result = result[::-1]
     result = []
     tmp_bucket = []
-    if not forward: chunks = chunks[::-1]
-    for chunk in chunks:
-      if condition(chunk) and chunk.forward == forward:
-        tmp_bucket.append(chunk)
-        continue
-      tmp_bucket.append(chunk)
-      if not forward: tmp_bucket = tmp_bucket[::-1]
-      new_word = ''.join([tmp_chunk.word for tmp_chunk in tmp_bucket])
-      result.append(Chunk(new_word, chunk.pos, chunk.label, chunk.forward))
-      tmp_bucket = []
-    if tmp_bucket: result += tmp_bucket
-    if not forward: result = result[::-1]
-    return result
