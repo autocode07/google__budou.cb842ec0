@@ -195,29 +195,6 @@ class Budou(object):
       result.append(chunk)
     return result
 
-  def _get_attribute_dict(self, attributes, classname=None):
-    """Returns a dictionary of attribute name-value pairs.
-
-    Args:
-      attributes: If a dictionary, then a map of name-value pairs for attributes
-      of output SPAN tags. If a string, then this is the class name of output
-      SPAN tags (dictionary|string).
-      classname: Optional class name (string, optional).
-
-    Returns:
-      A dictionary.
-    """
-    if attributes and isinstance(attributes, six.string_types):
-      return {
-          'class': attributes
-      }
-    if not attributes:
-      attributes = {}
-    if not classname:
-      classname = DEFAULT_CLASS_NAME
-    attributes.setdefault('class', classname)
-    return attributes
-
   def _get_annotations(self, text, language='', encoding='UTF32'):
     """Returns the list of annotations from the given text."""
     body = {
