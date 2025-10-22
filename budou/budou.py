@@ -55,7 +55,7 @@ TARGET_LABEL = ('P', 'SNUM', 'PRT', 'AUX', 'SUFF', 'MWV', 'AUXPASS', 'AUXVV')
 cache = cachefactory.load_cache()
 
 
-class Budou(object):
+class Budou():
   """A parser for CJK line break organizer.
 
   Attributes:
